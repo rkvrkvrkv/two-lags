@@ -1,0 +1,960 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{color}
+\definecolor{sea}{rgb}{0,0.36,0.34}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Zero-sum integer sequences with power-of-two energy and at most two nonzero aperiodic autocorrelations},pdfauthor={Kirill Romashov and ChatGPT}}
+\makeatletter
+\def\ps@preprint{%
+ \def\@oddhead{\small\sffamily\color{sea}TWO LAGS\hfil WORKING PREPRINT\enspace / \enspace v1}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\small\sffamily\color{sea}KIRILL ROMASHOV\enspace / \enspace PROJECT WITH CHATGPT\hfil\thepage}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{preprint}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\setlength{\headheight}{15pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\refer}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\linespread{1.04}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\vv}{\nu_2}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert}
+\newcommand{\sub}[1]{\par\medskip\noindent{\color{sea}\bfseries #1.}\enspace}
+\newcommand{\tagline}[1]{\noindent{\color{sea}\sffamily\small\bfseries #1}\par}
+\begin{document}
+\tagline{DISCRETE MATHEMATICS \quad / \quad RESEARCH NOTE}
+\bigskip
+\noindent{\LARGE\bfseries Zero-sum integer sequences with\\[3pt]
+power-of-two energy and at most two\\[3pt]
+nonzero aperiodic autocorrelations\par}
+\medskip
+\noindent{\sffamily Kirill Romashov (project initiator) and ChatGPT \quad / \quad 19 December 2026}
+\bigskip
+
+\noindent\textbf{Abstract.}
+We classify finite integer sequences of sum zero and squared norm
+a power of two with at most two nonzero aperiodic autocorrelations
+at positive lags. After scaling and elementary symmetries only three
+patterns remain. The one-lag case has just two nonzero entries. In the
+two-lag case the primitive energy is four or eight, and the two
+lags are in ratio $3:4$ or $1:2$ respectively.
+The proof uses reciprocal factors, a simultaneous
+multiplier on two odd cycles and a lemma on their cyclic gaps.
+A consequence restricts the possible locations of two exceptional
+absolute displacements on a balanced Hadamard board.
+
+\section{Statement and normalization}
+Extend the sequence $x=(x_j)$ by zero to all integer indices. Write
+\[
+  C_x(t)=\sum_j x_j x_{j+t},\qquad \N{x}^2=C_x(0).
+\]
+Only positive lags count, since $C_x(-t)=C_x(t)$.
+\begin{theorem}\label{main}
+Suppose $\sum x_j=0$, $x_j\in\Z$, and $\N{x}^2=2^e$ for an
+integer $e\ge0$. If at most two positive lags have nonzero
+autocorrelation, then, up to translation, reversal and global sign,
+$\sum_j x_jz^j=cP(z^p)$, where $p\ge1$ is integral, $c$ is a power of two with nonnegative exponent, and $P$ is one of the following.
+The last column lists $(t,C_x(t)/c^2)$ for all $t>0$ with $C_x(t)\ne0$.
+\[
+\begin{array}{l|c|l}
+ P(z)& \N{x}^2/c^2 & (t,C_x(t)/c^2)\\\hline
+ 1-z                 &2& (p,-1)\\
+ 1+z-z^2-z^4         &4& (3p,-1),\ (4p,-1)\\
+ 1+z-2z^2-z^3+z^4    &8& (2p,-5),\ (4p,1)
+\end{array}
+\]
+Conversely all three families work.
+\end{theorem}
+\noindent
+Both arithmetic restrictions matter even with exactly two lags.
+The length-nine example in \cite[Eq.~(26) of the preprint]{seed}
+has sum $8$, energy $64$ and nonzero positive lags $6$ and $8$,
+by direct calculation. Conversely $(1,1,-2)$ has sum zero,
+energy six and two nonzero positive lags.
+
+\sub{Relation to earlier work}
+The question is whether the list is exhaustive. There are precedents
+for both nontrivial examples. Hollon, Rangaswamy and Setlur
+\cite[Tables 1 and 2]{ternary} give the ternary word $(0,1,-1,-1,1)$
+and the aperiodic correlation vector $(4,0,0,-1,-1)$ for a choice of
+shift. Moving the first two entries to the end and negating gives
+our second word. This identifies that example only. Cyclic shifts
+need not preserve aperiodic autocorrelations.
+
+Our third word specializes the length-five seed
+$(u,v,y,-v,u)$ of Svalbe, Paganin and Petersen \cite[p.~3 of the preprint]{seed}
+at $(u,v,y)=(1,1,-2)$. In fact, zero sum gives $y=-2u$, so the energy
+is $2(3u^2+v^2)$. For nonzero coprime $u,v$ the power-of-two
+condition forces both to be odd. Then $3u^2+v^2\equiv4\pmod8$,
+so this quantity must be $4$ and $|u|=|v|=1$. The argument below
+allows arbitrary lengths and does not assume this shape.
+
+Two positive lags also occur in the noncanonical families of
+Petersen, Paganin and Svalbe \cite[Sec.~VI, (23)--(24)]{huff}.
+Their displayed example of length nine has sum $5$ and energy $51$.
+Katz, Rahman and Ward \cite[Thm.~1.1]{krw} describe the ambiguity
+of Laurent factors for a prescribed autocorrelation. Here we must
+also determine which lag pairs and values can occur.
+
+\sub{Proof outline}
+We first treat primitive energies four and eight directly. For higher
+energies we remove all but a single doubling of the lag scale in
+Section~2. Section~3 synchronizes the two multiplier identities for
+the resulting polynomial. Sections~4--6 then rule out successively
+nonunit endpoints, even parity of the larger reduced lag, an even
+polynomial, and the remaining case by comparing gaps on two cycles.
+Sections~7--8 give consequences for point sets and Hadamard boards.
+
+\sub{Conventions}
+For a Laurent polynomial $U$ write $U^*(z)=U(1/z)$,
+$T_j(z)=z^j+z^{-j}$ and $\N{U}^2=[z^0]UU^*$ for real coefficients.
+Removing initial zeros, make the first entry positive. The largest
+nonzero lag equals the degree, since the two extreme coefficients
+have nonzero product. At least one positive lag is required by the sum
+condition. If the sole lag is $s$, the squared modulus is proportional to
+$(1-z^s)(1-z^{-s})$. Every $s$-th root of unity is a root of the sequence
+polynomial, which therefore equals $c(1-z^s)$. This gives the first
+line of the table. The other lines have the indicated autocorrelations
+by direct multiplication.
+
+Suppose there are two lags. Divide by the gcd of the entries,
+necessarily a power of two. Let the primitive polynomial be
+$F_{\rm in}$ of energy $2^\ell$. Energy one is impossible by the
+sum condition, and energy two gives only one lag. Thus $\ell\ge2$.
+Write the two lags as $da,db$ with $0<a<b$ coprime. Then
+\begin{equation}\label{mainid}
+ F_{\rm in} F_{\rm in}^*=H(z^d),\qquad
+ H(z)=A(2-T_a)+B(2-T_b),\qquad A+B=Q=2^{\ell-1}.
+\end{equation}
+The equality at $1$ determines the sum of the coefficients.
+The product of two primitive polynomials is primitive, as is seen by
+reduction modulo each prime. Thus $A,B$ are both odd.
+The polynomial $H$ is nonnegative on the unit circle.
+Evaluation at a primitive $b$-th root gives $A>0$. If $B<0$,
+evaluation at a primitive $a$-th root gives $a=1$.
+
+\sub{Energy four}
+When $\ell=2$, the only option is four signs with two of each kind.
+Write them in order as $\alpha,\beta,\gamma,\delta$, with successive
+gaps $u,v,w>0$. Their positive-lag polynomial is
+\[
+ L(z^u+z^w)+M(z^v+z^{u+v+w})+N(z^{u+v}+z^{v+w}),
+\]
+where $L=\alpha\beta=\gamma\delta$, $M=\beta\gamma=\alpha\delta$,
+$N=\alpha\gamma=\beta\delta$.
+The two largest exponents $u+v+w$ and $v+\max(u,w)$ survive.
+Their coefficients must sum to $-2$. If $u=w$, the coefficients
+$M$ and $2N$ cannot do so. Otherwise $M=N=-1$ and $L=1$.
+Cancellation of the other terms forces equality of multisets
+$\{u,w\}=\{v,v+\min(u,w)\}$. Up to reversal, $u=v=p,\ w=2p$.
+This gives the claimed pattern. Direct multiplication proves the converse.
+\sub{Energy eight}
+Suppose $Q=4$. The extreme product $-B$ is odd, so both endpoints
+are $\pm1$ by the energy. Thus $B=\pm1$. Expansion of~\eqref{mainid}
+at $z=1$ shows that
+\[
+ (F_{\rm in}'(1)/d)^2=Aa^2+Bb^2.
+\]
+The right side is the square of an integer since a rational square root
+of an integer is integral.
+
+If $B=-1$, then $a=1$, $A=5$ and $b^2\le5$, so $b=2$.
+Here $H(z)=(2-T_1)(3-T_1)$. The polynomial $F_{\rm in}$ vanishes
+on all $d$-th roots, so write it as $(1-z^d)L$. Then
+$LL^*=3-T_d$. The polynomial $L$ has exactly three nonzero terms,
+all signs, with opposite extreme signs at $0,d$. Its two interior
+distances must be equal for cancellation, so $d=2p$ and
+$L=1\pm z^p-z^{2p}$. These give the third line of the table up to
+reversal.
+
+Now suppose $B=1$ and $A=3$. We give the details of a short bound
+on $b$ independent of $d$. In the ring $\Z[z]/(z^{bd}-1)$ we can write
+$F_{\rm in}=(1-z^{ad})Y$. Indeed the sum of coefficients in each
+residue class modulo $d$ vanishes since $F_{\rm in}$ vanishes at
+the $d$-th roots. The step $ad$ cycles through each class, so this
+identity is obtained by taking successive partial sums in that cycle.
+In each such class shift all coefficients of $Y$ by an integer to make
+their mean have absolute value at most $1/2$.
+By~\eqref{mainid}, $YY^*-3$ is annihilated by $2-T_{ad}$ in this ring.
+A cyclic list with zero second differences is constant. Thus
+\[
+ YY^*=3+(1+z^d+\cdots+z^{(b-1)d})\sum_{r=0}^{d-1}v_r z^r
+ \qquad(v_r\in\Z).
+\]
+Let $S_r$ be the sum of coefficients of $Y$ in class $r$.
+Counting the coefficient of zero and then the sum over multiples of $d$
+gives
+\[
+ L:=\sum_i Y_i^2=3+v_0,\qquad \sum_r S_r^2=3+bv_0.
+\]
+Hence $L-\sum S_r^2/b=3(1-1/b)$. Since $|S_r|\le b/2$ and
+$\sum|S_r|\le\sum|Y_i|\le L$, the left side is at least $L/2$.
+In particular $L\le5$.
+
+For $b\ge7$ we have $v_0\ge0$. If $v_0=0$, then $L=3$ and
+$Y(1)$ is odd of absolute value at most three, whereas
+$Y(1)^2=3+b\sum_r v_r$. This is impossible for $b\ge7$.
+Thus $v_0=1$ or $2$, and $3+bv_0\le (3+v_0)^2$ gives $b\le13$.
+Checking $1\le a<b\le13$ with $\gcd(a,b)=1$ for $3a^2+b^2$ square
+leaves just the four rows below.
+
+For $b=13$ we must have $L=4$ and $\sum S_r^2=16$.
+For $b=11$, $L=4$ would give $\sum S_r^2=14$, impossible for
+integers with $\sum|S_r|\le4$ (the largest sum of squares below
+sixteen is ten). Thus $L=5$ and $\sum S_r^2=25$. In either case
+equality forces $Y$ to be supported in a single residue class modulo
+$d$. The same holds for $F_{\rm in}$ after folding. The only overlap
+in folding is the cancellation of its two endpoints.
+If the interior terms are in a class other than zero, all their
+correlations at positive multiples of $d$ below $bd$ are contributed
+by the interior alone. Their extreme product would be $-3$ since
+their only nonzero positive lag is $ad$. This requires energy at least
+$1+9=10$, while the interior has energy six. So all terms are in class
+zero. Replacing $z^d$ by $z$ reduces the identity to $GG^*=H$ over $\Z$.
+
+For an explicit obstruction, put $R(t)=8-3T_a-T_b$ with $t=z+z^{-1}$.
+Compute $T_j$ as polynomials in $t$ by $T_0=2$, $T_1=t$,
+$T_{j+1}=tT_j-T_{j-1}$. The final three columns are residues modulo
+the prime $p_0$.
+\[
+\begin{array}{cc|c|cc|ccc}
+ a&b&\sqrt{3a^2+b^2}&p_0&t&t^2-4&R(t)&R'(t)\\\hline
+ 4&11&13&5&1&2&0&3\\
+ 5&11&14&13&7&6&0&9\\
+ 3&13&14&13&10&5&0&6\\
+ 8&13&19&5&1&2&0&3
+\end{array}
+\]
+In each row $t^2-4$ is a nonsquare. Thus $z^2-tz+1$ is an irreducible
+reciprocal factor of multiplicity one in $H$ modulo $p_0$, because
+$R'(t)\ne0$. Such a factor has even multiplicity in $GG^*$, a
+contradiction. This finishes energy eight.
+
+It remains to exclude all primitive energies $2^\ell$ with $\ell\ge4$.
+From now on $Q=2^{\ell-1}\ge8$.
+
+\section{Descent to one doubling}
+A polynomial with nonzero constant term is called reciprocal here
+when reversal preserves it up to a scalar. Over any of our fields, each
+reciprocal irreducible factor of $UU^*$ has even multiplicity.
+We use coprime factor lifting over $\Z_2$ and modulo powers of two.
+Recall the short argument for monic factors. To lift a product $AB$
+one binary digit, the corrections solve
+$S\bar B+T\bar A=R$ over $\F_2$, with $\deg S<\deg A$,
+$\deg T<\deg B$. Coprimality gives injectivity and the dimensions agree.
+Thus each digit is unique. This also proves uniqueness after division
+by leading coefficients that are units.
+
+\sub{Equal parity}
+Suppose $a,b$ are odd. For odd $n$ put
+$D_n(z)=\sum_{j=-(n-1)/2}^{(n-1)/2}z^j$.
+Since $-B/A=1-Q/A\equiv1\bmod 8$, there is an odd
+$\eta\in\Z_2$ with $\eta^2=-B/A$. Indeed one can adjust a trial root
+modulo $2^t$ by $2^{t-1}$ to correct the next bit for $t\ge3$.
+Now
+\[
+ H(z^d)=A(2-T_d)
+ (D_a(z^d)+\eta D_b(z^d))(D_a(z^d)-\eta D_b(z^d)).
+\]
+At $z=1$ the two bracket values are even and exactly one has valuation
+one, since their sum is $2a$. Clear the Laurent shift in that bracket
+and make it monic by a unit. Separate the full power of $z-1$ in
+its reduction modulo two and lift the coprime factorization.
+The factor $P$ lifting this power satisfies $\vv(P(1))=1$, since the
+complement is a unit at $1$. Thus $P(1+u)$ is Eisenstein at two.
+The factor $P$ occurs once and is reciprocal by uniqueness of the lift
+under monic reversal. It cannot divide both brackets, since
+$D_a(z^d)$ is a unit at $1$ modulo two. It cannot divide $2-T_d$,
+since the selected bracket has the same nonzero value at every
+$d$-th root as at $1$. This contradicts even multiplicity.
+
+\sub{Opposite parity}
+Hence $a,b$ have opposite parity. Put $h=b+a$ and $k=b-a$,
+which are coprime odd integers. The polynomial
+$z^b H(z)/(z-1)^2$ modulo two is
+\[
+ \frac{z^h-1}{z-1}\frac{z^k-1}{z-1}.
+\]
+It is squarefree and nonzero at $1$. Leading and constant coefficients
+are odd. Consequently $H$ has a double root at $1$, and its other
+factors are simple with squarefree reduction modulo two.
+
+\begin{lemma}\label{descent}
+If \eqref{mainid} holds, there exists a primitive integer polynomial $F$
+such that $FF^*=H(z^2)$.
+\end{lemma}
+\begin{proof}
+First remove the odd part of $d$. The odd-substitution fact below is
+Banerjee and Kundu's Theorem~2 \cite{bk}. Compare also their
+Theorem~4 for the first doubling. We include the arguments needed here.
+For an odd $m$ and a reciprocal
+irreducible $R$ over $\Q$, the factors of $R(z^m)$ are distinct and
+their degrees are multiples of $\deg R$, by taking $m$-th powers of
+roots. If they all paired with distinct reversals, the sum of the
+degree ratios would be even. Thus at least one is reciprocal.
+Distinct factors have disjoint preimages. It follows that
+$H(z^{2^s})$, with $s=\vv(d)$, has no reciprocal irreducible of odd
+multiplicity. For $s=0$ this property passes to $H(z^2)$, since
+preimages of distinct reversed pairs remain disjoint and paired.
+
+Let $s\ge1$. Consider any reciprocal irreducible $R$ of $H$ other than
+$z-1$, with root $\alpha$, field $K=\Q(\alpha)$ and automorphism
+$\tau(\alpha)=\alpha^{-1}$. There is an integer-valued valuation on
+$K$ with $v(2)=1$ and $v(\alpha)=0$. Indeed lift an irreducible
+factor of the squarefree reduction of $R$ over $\Z_2$ after unit
+normalization. In the resulting extension the minimum valuation of
+the power-basis coefficients is multiplicative, since the residue
+ring is a field. Restrict to $K$ using this root. In particular
+$i\notin K$, since $(1+i)^2=2i$.
+
+If $u$ is a nonsquare unit for this valuation in $K$, then
+$X^{2^j}-u$ is irreducible over $K$ for every $j\ge1$. This also follows from
+the Vahlen--Capelli criterion \cite[Prop.~2.3]{vc}, since
+$v(-4u)=2$ excludes a fourth power. For a direct proof,
+induct from $j=1$. Given irreducibility at $j$, let
+$\beta^{2^j}=u$. The next degree doubles unless $\beta$ is a square
+in $K(\beta)$. Its norm to $K$ is $-u$.
+If $-u$ is not a square, neither is $\beta$, since a norm takes squares
+to squares. If $-u=v_0^2$, then
+$\beta^{2^{j-1}}=\pm i v_0$, so $K(\beta)$ contains $K(i)$.
+The norm of $\beta$ to $K(i)$ equals $\pm i v_0$, up to sign,
+by the intermediate degree. Neither sign is a square there.
+Indeed $(x+iy)^2=\pm i v_0$ forces $x=\pm y$ and
+$\pm 2x^2=\pm v_0$, impossible by valuation.
+
+If $\alpha$ is a nonsquare, the degree argument makes $R(z^{2^s})$
+irreducible and reciprocal, impossible. Write $\alpha=\beta^2$
+in $K$. Then $\Q(\beta)=K$ and $\tau(\beta)=\pm\beta^{-1}$.
+With the plus sign both $\beta$ and $-\beta$ define reciprocal
+irreducibles. At least one is a nonsquare in $K$ since $i\notin K$.
+The preceding argument leaves a simple reciprocal factor at every
+further doubling, again impossible. With the minus sign the factors
+are a distinct reversed pair. An automorphism sending $\beta$ to
+$-\beta$ would fix $\alpha$, hence all of $K$, so they are distinct.
+Therefore the first doubling already pairs all factors other than
+$z\pm1$, each of which has multiplicity two.
+
+Choose one primitive integer factor from each reversed pair and include
+$(z-1)(z+1)$. The resulting product $F$ has $FF^*$ equal to $H(z^2)$
+up to a unit Laurent monomial by content and factorization. Symmetry
+fixes its exponent and the positive constant coefficient fixes its sign.
+\end{proof}
+
+\section{Endpoint constraints and a simultaneous multiplier}
+Fix $F$ from Lemma~\ref{descent}, of degree $2b$ with $F(0)=c>0$.
+Its endpoints are odd. Write
+\[
+ F(z)=E(z^2)+zO(z^2)=P(z^2)X(z),
+ \qquad P=\gcd(E,O),\quad w=\deg P,\quad r=b-w,
+\]
+taking a primitive gcd. Here $E(1)=O(1)=0$ since $F(\pm1)=0$.
+The roots $\pm1$ of $F$ are simple. In particular $P$ has the factor
+$z-1$ exactly once. We allow $O=0$, with $P$ then an associate of $E$.
+
+\begin{lemma}\label{endpoints}
+The extreme coefficients and the reversal of $X$ satisfy
+\[
+ P_w=(-1)^wP(0),\quad X^R(z):=z^{2r}X(1/z)=(-1)^rX(-z),\quad B=(-1)^{b+1}c^2.
+\]
+\end{lemma}
+\begin{proof}
+The even and odd parts of $X$ have coprime coefficient polynomials,
+so $X(z)$ and $X(-z)$ are coprime. A common root would be nonzero
+and its square would annihilate both parts. Since $XX^*$ is even,
+$X(-z)$ divides $X^R(z)$. Thus $X^R(z)=\epsilon X(-z)$ with
+$\epsilon=\pm1$ by applying reversal twice. Substitution of $i$
+gives $\epsilon=(-1)^r$ because $H(-1)\ne0$ and hence $X(-i)\ne0$.
+
+Write $p=P(0)$, $L=P/(z-1)$. Then $PP^*$ divides $H$, as $XX^*$
+has only even powers. Let $U,V$ be the coefficients from $A,B$
+at the odd and even lag respectively, and $e$ the even lag.
+Using $T_j^2=T_{2j}+2$ yields
+\begin{equation}\label{prod}
+ H(z)H(-z)=U H(z^2)+Q V (2-T_e)^2 .
+\end{equation}
+Clear $z^{-2b}$ and cancel $(z^2-1)^2$ from the congruence modulo $Q$.
+This is legitimate since the cancelled factor is monic.
+In the left and right products select, respectively,
+\[
+ \frac{P(z)P(-z)}{z^2-1},\qquad \frac{P(z^2)}{z^2-1}.
+\]
+These divide the corresponding cleared products after cancellation,
+using the reversed factors for the second copy of $z^2-1$.
+Both selected factors reduce to $\bar L(z)^2$ modulo two. Their common
+reduction is coprime to its complement, by squarefreeness of
+$z^b H(z)/(z-1)^2$ modulo two. All leading coefficients are odd.
+By monic normalization and unique coprime lifting, the selected
+factors agree after monic normalization modulo $Q$.
+After restoring $z^2-1$, the proportionality factor is $p$ by
+evaluation at zero, since $p$ is odd. Thus
+\[
+ P(z)P(-z)\equiv pP(z^2)\pmod Q.
+\]
+Thus $P_w\equiv(-1)^w p\bmod Q$. Since the extreme coefficients of
+$X$ are nonzero integers,
+$|P_w|+|p|\le |F_{2b}|+|F_0|\le2\sqrt Q<Q$,
+where $F_0$ in this inequality denotes the constant coefficient of $F$.
+So $P_w=(-1)^w p$. Multiplying the extreme ratios gives
+$F_{2b}=(-1)^b c$ and $-B=cF_{2b}$.
+\end{proof}
+
+For a fixed sign we adapt the group-ring multiplier method for
+difference sets, cf.\ Gordon and Schmidt \cite[Results 2.2 and 2.5]{gs}.
+The coefficients of $Y$ below can be arbitrary integers. The additional
+step is to synchronize the two signs.
+\begin{lemma}[Simultaneous multiplier]\label{mult}
+For each $m'\in\{h,k\}$ there is an integer $t_{m'}$, common to both
+signs, such that at every $m'$-th root $\lambda$,
+\begin{equation}\label{multiplier}
+ F(s\lambda^2)=\lambda^{t_{m'}}(1+\lambda^{2b})F(s\lambda),
+ \qquad s\in\{1,-1\}.
+\end{equation}
+Moreover $\deg P>1$.
+\end{lemma}
+\begin{proof}
+For $m'=1$ both sides vanish, and we take $t_1=0$.
+Now write $n=m'>1$. Fix one sign.
+In $\Z[z]/(z^n-1)$ write $F(sz)=(1-z^{2b})Y$.
+Indeed $F(s)=0$ and $1-z$ is a multiple of $1-z^{2b}$ in this ring
+by a geometric sum, since $\gcd(2b,n)=1$.
+At nonidentity $n$-th roots $\lambda$, we have
+$\lambda^a=\lambda^{\pm b}$, so $|Y(\lambda)|^2=Q$.
+With $J_n=1+\cdots+z^{n-1}$ we obtain
+\[
+ YY^*=Q+vJ_n,\qquad v\in\Z,\qquad Y(1)^2=Q+nv.
+\]
+The element $W=(Y(z^2)Y^*-vJ_n)/Q$ is integral. To see this,
+lift the distinct irreducible factors of $z^n-1$ modulo two to
+$\Z_2$. In each component, substitution $z\mapsto z^2$ preserves
+valuation. Indeed the square of a lifted root is an $n$-th root
+reducing to a root of the same irreducible factor by Frobenius.
+All other lifted factors have unit values there. Hence the substitution
+acts on that component and preserves the valuation, as it acts by
+Frobenius on the residue field and fixes two. On every component
+except $z-1$, $J_n=0$ and the numerator has valuation $\vv(Q)$.
+At $1$ the numerator equals $Q$. Coprimality of the lifted factors
+proves divisibility by $Q$, a power of two, in the integer ring.
+
+Now $W(1)=1$ and $W(\lambda)=Y(\lambda^2)/Y(\lambda)$ has modulus
+one at every other $n$-th root. Parseval gives squared coefficient
+norm one for the representative of degree below $n$.
+Thus $W=z^{t_s}$, which gives \eqref{multiplier} for this sign.
+
+By division by the monic binomial, the identities hold modulo
+$z^n-1$ over $\Z$, so they hold in each lifted component.
+To compare signs, take a primitive $n$-th root $\lambda$ in a lifted
+component with residue $u$ of order $n$. Put $f=F\bmod2$ and
+$D(z)=(1-z^h)(1-z^k)$. We have
+\begin{equation}\label{red}
+ f(z)z^{2b}f(1/z)=D(z)^2 \quad\text{over }\F_2 .
+\end{equation}
+At $u$ and $u^{-1}$ the multiplicities of $f$ sum to two.
+If either is zero, reduction of the two multiplier identities there
+and division by the same nonzero value give $t_+=t_-\bmod n$.
+
+If both multiplicities are one, then $F(\lambda)$ and $F(-\lambda)$
+are even and
+\[
+ (F(\lambda)-F(-\lambda))/2 \equiv u f'(u)\ne0\pmod2 .
+\]
+At least one value has valuation one. For each sign the valuations
+at $\lambda$ and $\lambda^{-1}$ add to $\ell-1\ge3$. Indeed
+$H(\lambda^2)=Q(1-\lambda^{2b})(1-\lambda^{-2b})$
+and both parenthesized factors are units since $\gcd(n,2b)=1$. Applying the same difference test at $\lambda^{-1}$ shows
+that the valuation-one values occur for opposite signs at the two
+roots. Write $s$ for the sign of the valuation-one value at $\lambda$.
+Then $F(s\lambda)/2$ reduces to $u f'(u)$.
+Divide \eqref{multiplier} for this sign by two and reduce.
+The left side reduces to the square of $u f'(u)$ by Frobenius, so
+\[
+ u^{t_s}=\frac{u f'(u)}{1+u^{2b}} .
+\]
+At $u^{-1}$ the analogous expression holds for $-s$.
+The coefficient of $(z-u)^2$ in \eqref{red} gives
+$u^{2b-2}f'(u)f'(u^{-1})=D'(u)^2$.
+Since $uD'(u)=1+u^{2b}$, multiplication yields
+$u^{t_s-t_{-s}}=1$. The exponents therefore agree.
+
+It remains to exclude $\deg P=1$. In this case $P=\pm(z-1)$
+and Lemma~\ref{endpoints} makes $f$ reciprocal.
+Equation~\eqref{red} then gives $f=D$. The derivative formula above
+gives both multipliers trivial, so $t_h=t_k=0$.
+Add and subtract \eqref{multiplier}, put $x=\lambda^2$ and
+$q=(k-1)/2$. At all roots of $D$ we obtain
+\[
+ E(x^2)=(1+x^b)E(x),\qquad
+ O(x^2)=x^q(1+x^a)O(x).
+\]
+For the latter use
+$\lambda^{k-1}+\lambda^{h-1}=\lambda^{-1}(1+\lambda^{2b})$.
+Both differences vanish twice at $1$ by differentiation, hence
+are divisible by $D$. The first has degree at most $2b$ and
+constant term zero. The second has degree at most $2b-2$.
+Both identities thus hold as polynomials.
+The rational functions $E/(1-x^b)$ and $O/(x^q(1-x^a))$ are invariant
+under $x\mapsto x^2$, hence constant by degrees.
+It follows that
+$F(z)=c(1-z^{2b})+t z^k(1-z^{2a})$ for an integer $t$.
+The even part of $FF^*$ gives $B=c^2$, $A=t^2$.
+Both squares are odd, contradicting $4\mid Q$.
+\end{proof}
+
+\section{Reduction to unit endpoints}
+By Lemma~\ref{mult}, $O$ cannot be a nonzero monomial times
+$1-x^a$. Otherwise every root of $P$ is an $a$-th root of unity,
+since $P(0)\ne0$. Among these only $1$ is a root of $H$, and it
+is a simple root of $P$, contradicting $\deg P>1$.
+
+Assume $c>1$. Take an odd prime $\pi\mid c$. In $\F_\pi$,
+\[
+ FF^*=Q(2-z^{2a}-z^{-2a}).
+\]
+The width of the support of $F$ modulo $\pi$ is exactly $2a$ by its
+extreme correlation. Both endpoints vanish, so the support is contained
+in $[j,j+2a]$, with $1\le j\le 2k-1$ and both new endpoints present.
+The reductions of $E,O$ have width at most $a$. Adding and subtracting
+\eqref{multiplier} for $m'=h$ gives, for either part $Z$ and a suitable
+$u$,
+\[
+ Z(x^2)=x^u(1+x^a)Z(x) \pmod{x^h-1}.
+\]
+Here $x=\lambda^2$ and $2u$ is congruent modulo $h$ to
+$t_h-2a$ for $E$ and to $t_h-1-2a$ for $O$.
+The identity holds integrally by division by the monic binomial, then modulo
+$\pi$, including when $\pi\mid h$. Translate a nonzero $Z$ into $[0,a]$
+by a monomial, adjusting $u$. If it has $N$ terms, the left side has
+$N$ terms, the right at least $2N-2$ because $h>2a$ and the copies
+can meet only at $a$. As $Z(1)=0$, it must have two terms separated
+by $a$. Only one parity can attain width $2a$ in $[j,j+2a]$.
+Thus $F(z)\equiv d_0 z^j(1-z^{2a})\bmod\pi$ with $d_0\ne0$.
+
+Substitute into \eqref{multiplier} for the plus sign modulo $\pi$.
+For $h$ the result is
+\[
+ (z^{2j}-z^{t_h+j-2a})(1-z^{4a})=0\pmod{z^h-1},
+\]
+and for $k$ replace $t_h+j-2a$ by $t_k+j$.
+The binomial has no nontrivial translation symmetry modulo either
+modulus greater than one, since the two coefficients are distinct
+and $\gcd(4a,hk)=1$. Thus
+$t_h\equiv j+2a\bmod h$ and $t_k\equiv j\bmod k$.
+For $k=1$ the latter is vacuous.
+Return to the integer identities. At roots of both orders the
+multiplier is $\lambda^j(1+\lambda^{2a})$.
+
+If $j$ is even, $E(x^2)-x^{j/2}(1+x^a)E(x)$ is divisible by $D$,
+using the double zero at $1$ as before. Its degree is $2b$ and its
+extreme coefficients are $c,(-1)^b c$, since $0<j/2<k$.
+For odd $b$ these are opposite, impossible for a multiple of $D$
+of that degree. For even $b$ we have $a=1$, and the identity with
+$cD$ at $x=-1$ gives $0=4c$.
+If $j$ is odd, $O$ is nonzero modulo $\pi$. The polynomial
+$O(x^2)-x^{(j-1)/2}(1+x^a)O(x)$ is divisible by $D$ and has degree
+less than $2b$. It vanishes identically.
+Thus $O/(x^{(j-1)/2}(1-x^a))$ is constant, already excluded.
+We conclude $c=1$.
+
+\sub{Excluding even $b$ using ordered pairs}
+Assume $b$ is even. Then $a=1$, $h=b+1$, $k=b-1$ and
+$E_0=E_b=c\ne0$. Since $E(1)=0$, write
+\[
+ I(x)=\frac{E(x)}{1-x}=\sum_{j=0}^k I_j x^j,\qquad I_0=c,\quad I_k=-c .
+\]
+For $m'\in\{h,k\}$ add the two sign identities in
+\eqref{multiplier} and put $x=\lambda^2$.
+Writing $s_{m'}=t_{m'}/2$ modulo the odd modulus $m'$ gives
+\[
+ E(x^2)=x^{s_{m'}}(1+x^b)E(x)\qquad(x^{m'}=1).
+\]
+Since $b\equiv-1\pmod h$ and $b\equiv1\pmod k$, cancellation
+of $1-x^2$ away from $1$ yields
+\[
+ I(x^2)=x^{v_{m'}}I(x)\pmod{x^{m'}-1},\qquad
+ v_h=s_h-1,\quad v_k=s_k.
+\]
+The cancelled identity at $1$ holds automatically.
+Thus the cyclic coefficient words modulo $x^h-1$ and $x^k-1$
+are invariant under the respective permutations $j\mapsto2j-v_{m'}$.
+Writing $+$ and $-$ for the two distinct symbols $c,-c$, these words are
+\[
+ U=(+,I_1,\ldots,I_{k-1},-,0),\qquad V=(0,I_1,\ldots,I_{k-1}).
+\]
+For $k=1$ the three symbols in $U$ are distinct, so only the identity
+permutation can preserve them, impossible for an affine map of slope
+two modulo three. Assume $k\ge3$.
+
+Let $[p,q]$ denote the unit vector indexed by the ordered pair of
+symbols $(p,q)$. For every integer $d$ define
+\[
+ \Delta_d=\sum_{i\bmod h}[U_i,U_{i+d}]
+           -\sum_{i\bmod k}[V_i,V_{i+d}].
+\]
+The two affine permutations imply $\Delta_{2d}=\Delta_d$.
+Set $M_0=-$, $N_0=+$, and
+$M_j=I_{k-j}$, $N_j=I_j$ for $1\le j\le k-1$.
+Pairs internal to the common linear word $I_1,\ldots,I_{k-1}$
+cancel. At lag one this gives
+\[
+ \Delta_1=[M_1,-]+[-,0]+[0,+]+[+,N_1]-[M_1,0]-[0,N_1].
+\]
+For $2\le d\le k-1$, counting the pairs across the inserted symbols gives
+\begin{align*}
+ \Delta_d={}&[M_d,-]-[M_d,0]+[+,N_d]-[0,N_d]
+     +[M_{d-1},0]+[0,N_{d-1}]\\
+ &+\sum_{j=0}^{d-2}[M_j,N_{d-2-j}]
+     -\sum_{j=1}^{d-1}[M_j,N_{d-j}].
+\end{align*}
+All indices in this identity are within the indicated ranges, even
+when $d=k-1$.
+
+We prove by induction on $s=1,2,\ldots,(k-1)/2$ that
+$M_j=-$ and $N_j=+$ for $1\le j\le 2s$.
+In $\Delta_1$ the coefficient of $[-,+]$ is zero.
+In $\Delta_2$ it is one minus the indicator of
+$(M_1,N_1)=(-,+)$. Thus $M_1=-$, $N_1=+$ and
+$\Delta_1=[-,-]+[+,+]$. Comparing the two diagonal coefficients in
+$\Delta_2=\Delta_1$ gives $M_2=-$, $N_2=+$.
+
+Suppose $s\ge2$. The symbols are known through $2s-2\ge s$, so
+$\Delta_s=[-,-]+[+,+]$. For $d=2s$ the difference of the two sums
+in the formula for $\Delta_d$ reduces to
+\[
+ 2[-,+]-[M_{d-1},+]-[-,N_{d-1}].
+\]
+Indeed all terms with indices at most $d-2$ in either sum are
+$[-,+]$, and only the two end terms of the second sum may differ.
+The coefficient of $[-,+]$ in $\Delta_d=\Delta_s$ must vanish.
+It follows that $M_{d-1}=-$ and $N_{d-1}=+$.
+The diagonal coefficients now force $M_d=-$ and $N_d=+$.
+This completes the induction. At the final step $2s=k-1$ we have
+$I_1=N_1=+$ and $I_1=M_{k-1}=-$, a contradiction.
+
+\section{An energy estimate for the even polynomial case}
+There remains $a$ even, $b$ odd, $A=Q-1$ and $B=1$.
+Assume for a contradiction that $O=0$. Then
+$F(z)=E(z^2)$ with $EE^*=H$,
+$E(0)=1$, $E_b=-1$. The argument in Lemma~\ref{endpoints} with
+$P=E$ gives an integer polynomial $Y$ satisfying
+\begin{equation}\label{err}
+ E(z)E(-z)=E(z^2)+QY(z^2).
+\end{equation}
+Indeed both sides before division by $Q$ have only even powers.
+The extremes cancel, so $Y$ is supported in $1,\ldots,b-1$.
+We have $Y(1)=0$, $E(-1)=\pm2$, and expansion at $1$ yields
+$E'(1)^2=Aa^2+b^2$, which is odd.
+Differentiating \eqref{err} gives
+$2QY'(1)=(E(-1)-2)E'(1)$, forcing $E(-1)=2$ and $Y'(1)=0$.
+
+Put $j=a/2$ and $W=(2-T_j)^2=6-4T_j+T_a$.
+Take squared moduli in \eqref{err}, apply \eqref{prod} with $U=1$
+and change the variable $z^2$ to $z$. This gives
+\[
+  EY^*+YE^*+QYY^*=(Q-1)W.
+\]
+Write $\Delta=YY^*-W=\sum\delta_i z^i$, $\delta_i=\delta_{-i}$,
+$x=\N{\Delta}$. Both summands vanish to order at least four at $1$,
+so
+\begin{equation}\label{mom}
+ \delta_0+2\sum_{i>0}\delta_i=0,\qquad
+ \sum_{i>0}i^2\delta_i=0 .
+\end{equation}
+If $\Delta\ne0$, its squared norm is even and at least eight.
+For $\delta_0=0$ the positive-index integer coefficients have zero
+sum, and a single pair $1,-1$ is impossible by the second moment.
+Thus their squared norm is at least four.
+For $|\delta_0|=2$, the positive-index coefficients sum to $\pm1$
+and have squared norm at least three, again by \eqref{mom}.
+Larger $|\delta_0|$ suffice immediately.
+Equality $x^2=8$ requires $\delta_0=0$ and exactly four positive-index
+coefficients of absolute value one.
+
+By the triangle inequality and coefficient extraction,
+\[
+ \N{Q\Delta+W}^2\le4\N{EY^*}^2,\qquad
+ \N{EY^*}^2=2Q(6+\delta_0)-2(Q-1)(1+\delta_a).
+\]
+Here the lag $b$ vanishes because $Y$ has width below $b$.
+As $\N{W}^2=70$, expansion gives
+\begin{equation}\label{energy}
+ Q^2x^2\le40Q-62-4Q\delta_0+16Q\delta_j+(8-12Q)\delta_a .
+\end{equation}
+Since $x^2\ge\delta_0^2+2\delta_j^2+2\delta_a^2$, Cauchy's
+inequality for $Q\ge16$ and $x>0$ gives
+$Qx\le40/x+\sqrt{216}<29$ since $x^2\ge8$,
+contradicting $Qx\ge16\sqrt8$.
+For $Q=8$ the right side is at most $258+\sqrt{13088}\,x$,
+smaller than $64x^2$ for $x^2\ge10$.
+For $x^2=8$ the bound improves to $258+128+88<512$.
+Thus $\Delta=0$.
+
+The identity $YY^*=W$ implies
+$Y=\pm z^u(1-z^j)^2$: the width is $2j$ and each $j$-th root
+of unity has multiplicity two in $Y$. Hence $Y^*=z^{-2u-2j}Y$.
+After cancellation in the mixed-product equation above we obtain
+\[
+ E+z^{2u+2j}E^*+Y=0.
+\]
+Since $Y$ is supported strictly inside $[0,b]$, cancellation at both
+extremes forces $2u+2j=b$, contradicting odd $b$. This rules out
+$O=0$.
+
+\section{Two odd cycles}
+We first prove a combinatorial fact independent of the preceding algebra.
+\begin{lemma}\label{gaps}
+Suppose $h>k$ are odd, $h\equiv k\bmod4$, and
+$\varnothing\ne S\subseteq\{0,\ldots,k-1\}$. For each $n=h,k$
+suppose there is a $u_n$ such that $s\mapsto2s+u_n\bmod n$
+maps $S$ onto itself. Then $|S|=1$.
+\end{lemma}
+\begin{proof}
+Assume $N=|S|\ge2$. Translate $S$ to start at zero and divide by
+the largest common power of two of its elements. These are invertible
+affine changes modulo both moduli and preserve the hypotheses.
+Write $0=s_0<\cdots<s_{N-1}<k$. The number $M$ of even elements
+satisfies $0<M<N$. Put $h=k+2a$ with $a$ even and positive.
+Let $W_n$ be the cyclic gap word with index zero the return gap
+$n-s_{N-1}$, other gaps $s_i-s_{i-1}$.
+With $e_i$ the coordinate vectors, $W_h=W_k+2ae_0$.
+
+Divide the elements of $S$ by two modulo $n$. In sorted order we
+get the evens halved, then the odds with $n$ added and halved.
+The corresponding gap words $V_n$ satisfy
+$V_h=V_k+a(e_0+e_M)$. Since $2S+u_n=S$ implies $2^{-1}S=S+2^{-1}u_n$ modulo $n$,
+each divided set is a translate of $S$ and the words are rotations.
+Write $R_t e_i=e_{i+t}$ with indices modulo $N$ and choose
+$V_k=R_rW_k,\ V_h=R_sW_h$. For $W=W_k$,
+\begin{equation}\label{gap}
+ W-R_{r-s}W=a(e_{-s}+e_{M-s}-2e_0).
+\end{equation}
+Put $g=\gcd(N,r-s)$. Sum over each class modulo $g$.
+Both positive terms must be in the class of zero, so $g$ divides
+$r,s,M$. On each residue class $W$ is constant modulo $a$,
+and on classes other than zero it is exactly constant.
+
+Since $a$ is even, consecutive blocks of $g$ gaps have the same sum
+modulo two. Their total is odd, so $L=N/g$ is odd and each block
+sum is odd. Also every $g$ consecutive gaps have odd sum. In particular $s_{i+g}-s_i$
+is odd for $0\le i<N-g$. Thus the
+parities of corresponding positions in successive blocks of $g$
+points are opposite. If the first point block contains $q$ evens,
+then $M=(L-1)g/2+q$. Since $g\mid M$ and $s_0=0$, necessarily $q=g$.
+The point blocks therefore alternate between all even and all odd.
+
+If $g>1$, the first two points are even, giving
+$(V_k)_1=W_1/2$. Yet $(R_r W)_1=W_1$ by exact constancy on
+the class of one. This is impossible for a positive gap.
+Thus $g=1$, $N$ is odd and the points alternate in parity, starting
+and ending even. Division by two now lists indices
+$0,2,\ldots,N-1,1,3,\ldots,N-2$. The new cyclic gaps are exactly the
+averages of consecutive old gaps, each pair used once. At the two
+group boundaries these are $(W_0+W_1)/2$ and $(W_{N-1}+W_0)/2$.
+Since the new word is a rotation,
+\[
+ \sum_i W_i^2=\sum_i\left(\frac{W_i+W_{i+1}}2\right)^2
+ =\sum_i W_i^2-\frac14\sum_i(W_i-W_{i+1})^2 .
+\]
+Thus $W$ is constant, contradicting \eqref{gap} since the two
+positive terms have distinct indices.
+\end{proof}
+
+\noindent The congruence modulo four is essential. For $k=5$ and
+$h=7$, the set $\{0,1,2,4\}$ is invariant under $s\mapsto2s+2$
+modulo five and under $s\mapsto2s$ modulo seven.
+
+\sub{Completion of the proof of Theorem~\ref{main}}
+We still have $a$ even, $b$ odd, $c=1$, and now $O\ne0$.
+We need the fact that $F(i)$ is real in this particular case.
+For positive real $x\ne1$, $H(x)<0$ since both $A$ and $B$
+are positive. The factor $P$ has precisely one positive root, the
+simple root $1$. Its root product is one by Lemma~\ref{endpoints}.
+Nonreal roots occur in conjugate pairs, so the number of
+negative roots is even, counting multiplicities. Hence $w$ is odd and $r=b-w$ even.
+Since $|F(i)|^2=H(-1)=4$ and $P(-1)$ is a nonzero even integer,
+$X(i)$ is a Gaussian unit. The terms of degrees $j$ and $2r-j$
+in $X(i)$ agree by Lemma~\ref{endpoints}. Each pair contributes
+twice a Gaussian integer and the middle term is real as $r$ is even.
+Thus the imaginary part is even and must vanish. This proves the fact.
+
+Fold $F$ modulo $z^{2a}-1$. The product with $F^*$ becomes
+$2-z^{2b}-z^{-2b}$, whose cyclic constant term is two since $a\ge2$
+and $\gcd(a,b)=1$. This is the sum of squares of the folded integer
+coefficients. Their sum is zero, so two opposite signs remain.
+Their separation is $\pm2b$ modulo $2a$, giving
+\[
+ F(z)\equiv\pm z^j(1-z^{2b})\pmod{z^{2a}-1}.
+\]
+As $i^{2a}=1$, $b$ is odd and $F(i)$ is real, $j$ must be even.
+The odd-index part therefore folds to zero. Write
+$O(x)=(1-x^a)J(x)$ with $J\ne0$ and $\deg J<k$.
+
+Subtract the two signs in \eqref{multiplier}. For $x=\lambda^2$,
+\[
+ O(x^2)=\lambda^{t_{m'}-1}(1+x^b)O(x).
+\]
+At every nonidentity $m'$-th root, $1-x^{2a}\ne0$.
+Cancel using $x^b=x^{-a}$ for $m'=h$ and $x^b=x^a$ for $m'=k$.
+Thus $J(x^2)=x^{v_{m'}}J(x)$, with
+$2v_h\equiv t_h-1-2a\bmod h$ and $2v_k\equiv t_k-1\bmod k$.
+At $1$ the same equation is automatic.
+The support of $J$ lies in $[0,k-1]$, so no coefficients collide on
+either side modulo $x^{m'}-1$. Its support is invariant under
+$s\mapsto 2s-v_{m'}$ for both odd moduli. Since $h-k=2a$ is divisible
+by four, Lemma~\ref{gaps} makes $J$ a monomial. This is the excluded
+form of $O$ at the start of Section~4. This contradiction proves
+the theorem.\hfill$\square$
+
+\section{Finite point sets in any dimension}
+For finitely many distinct points $u$ in a real vector space assign
+nonzero integer weights $x_u$ and put $x_v=0$ at other points.
+Write $C(t)=\sum_u x_u x_{u+t}$, counting the two displacements
+$t,-t$ as one. Here the signs of individual coordinates are retained
+up to a simultaneous reversal.
+
+\begin{corollary}
+If $\sum x_u=0$, $\sum x_u^2$ is a power of two and at most two
+nonzero displacement pairs have $C(t)\ne0$, all the points lie
+on one line. The three families in Theorem~\ref{main} are exhaustive
+with a nonzero vector step in place of $p$.
+\end{corollary}
+\begin{proof}
+The additive group generated by the points is finitely generated
+and torsion-free, hence isomorphic to $\Z^r$. In these coordinates
+choose a homomorphism $\phi$ to $\Z$ that separates the elements of
+\[
+ \{j(u-v): u,v\text{ in the support},\ j\in\{0,1,2,3,4\}\}.
+\]
+For instance take the scalar product with $(1,N,\dots,N^{r-1})$.
+Only finitely many integers $N$ are forbidden because each distinct
+pair gives a nonzero polynomial. In particular $\phi$ introduces no
+new coincidences between differences. The projected sequence has
+the same correlations at the corresponding displacements.
+
+Replacing $\phi$ by $-\phi$ if necessary, orient the pattern
+in Theorem~\ref{main} with first sites
+$\phi(u_0)$ and $\phi(u_1)$ a step $p$ apart. Every
+other site satisfies $\phi(u)-\phi(u_0)=jp$ for $j\le4$. Separation
+gives $u-u_0=j(u_1-u_0)$, as required.
+\end{proof}
+The use of opposite pairs only is essential. On a two-dimensional
+board we next combine the contributions of both slopes at each
+absolute displacement, so this collinearity assertion does not
+apply to the board itself.
+
+\section{A restriction on balanced Hadamard boards}
+Let $M$ have order $n=2^m$, entries $\pm1$, total sum zero and
+$MM^{\mathsf T}=nI$. Write $D_M(a,b)$ for the sum of endpoint
+products over unordered pairs of different cells with absolute
+row and column separations $(a,b)$. The two slopes are pooled,
+while $(a,b)$ and $(b,a)$ remain separate.
+
+\begin{corollary}
+If exactly two classes are nonzero, both have value $-n^2/4$.
+Their positions are $(3p,3q),(4p,4q)$ or $(3p,4q),(4p,3q)$
+for positive integers $p,q$. At least one of $p,q$ is a power of two,
+allowing $1$. Exactly four rows and four columns have nonzero sums,
+each of magnitude $n/2$.
+\end{corollary}
+\begin{proof}
+Since $M$ is square, $M^{\mathsf T}M=nI$ as well.
+By orthogonality the axis classes vanish. The row-sum vector
+has squared norm $n^2$ and zero sum. Its autocorrelation at a
+positive lag $a$ is $\sum_b D_M(a,b)$. Apply Theorem~\ref{main}
+to this vector and to its column analogue. Since $n^2$ is a power
+of four, only the second line of the table is possible. Indeed
+$2c^2$ and $8c^2$ have odd exponents of two, while $4c^2=n^2$
+gives $c=n/2$. Each projection has
+two distinct nonzero lags, yielding the patterns and values stated.
+
+Put $L(z,w)=\sum M_{ij}z^i w^j$. On the unit torus,
+\[
+ |L(z,w)|^2+|L(z,w^{-1})|^2
+  =2n^2+\sum_{a,b>0}D_M(a,b)T_a(z)T_b(w).
+\]
+For $z^p=w^q=1$ the right side vanishes. Fourier inversion on the
+two finite cyclic groups shows that the sum of entries in each
+residue rectangle $i\bmod p,\ j\bmod q$ is zero. Its cardinality is
+therefore even. If any row residue class has odd size, every column
+residue class must have even size, and conversely. On a given axis
+the sizes differ by at most one, so all even sizes imply equality,
+with the modulus dividing $n$ with an even quotient. At least one
+of $p,q$ therefore divides $2^m$.
+\end{proof}
+
+\noindent This is a necessary condition. It leaves open whether two
+exceptional classes can actually occur at any order $2^m$ with $m\ge5$.
+
+\sub{An example at order 32}
+In a putative example of order 32 the two values would be $-256$,
+the four nonzero row sums would have magnitude 16, and likewise for
+columns. The steps would both be at most seven, with at least one
+in $\{1,2,4\}$. For a crossed pairing, both steps cannot be odd. Otherwise
+$L(-1,-1)^2=2n^2$, which is impossible over the integers.
+There is also a capacity constraint
+$2(n-a)(n-b)\ge n^2/4$ at each exceptional displacement, since the
+left side counts all the unordered pairs in its class.
+
+For clarity, impose $q\le p$ by transposition and loop over the seven
+possible values of $p$. Keep both pairings when permitted by the
+conditions just listed. The counts by $p$ are
+\[
+\begin{array}{c|rrrrrrr|r}
+ p&1&2&3&4&5&6&7&\text{total}\\\hline
+ \text{without a diagonal restriction}&1&4&3&8&5&6&0&27\\
+ \text{requiring }D_M(a,a)=0\ (a>0)&0&3&3&6&5&6&0&23
+\end{array}
+\]
+These are candidate supports, with no implication of realizability.
+The short enumeration in \texttt{Patterns.py} lists all 23 explicitly.
+
+\sub{Scope and provenance}
+The project was initiated by Kirill Romashov from questions of
+J.~J.~Sylvester in the \emph{Educational Times} \cite{et}.
+ChatGPT developed the extension, mathematical arguments, computations
+and manuscript. This is a working preprint for independent review.
+The argument does not depend on the accompanying searches.
+Lean verifies the finite arithmetic table in Section~1, including its
+modular witnesses, conditional on the range proved on paper.
+The full proof awaits formal verification and external peer review. No claim of historical priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{bk} P.~Banerjee and A.~Kundu.
+\emph{Factorization of composition of reciprocal polynomials with monomials}.
+\refer{10.1016/j.jnt.2023.09.001}{J.~Number Theory 256 (2024), 79--96}.
+\bibitem{gs} D.~M. Gordon and B.~Schmidt.
+\emph{A survey of the multiplier conjecture}.
+\refer{10.1007/s10623-015-0153-8}{Des.\ Codes Cryptogr.\ 78 (2016), 221--236}.
+\bibitem{ternary} J.~R. Hollon, M.~Rangaswamy and P.~Setlur.
+\emph{New families of optimal high-energy ternary sequences having good correlation properties}.
+\refer{10.1007/s10801-018-0835-1}{J.~Algebr.\ Comb.\ 50 (2019), 1--38}.
+\bibitem{krw} D.~J. Katz, A.~Rahman and M.~J. Ward.
+\emph{Sequences with identical autocorrelation functions}.
+\refer{10.1109/TIT.2025.3529639}{IEEE Trans.\ Inf.\ Theory 71 (2025), 3194--3202}.
+\href{https://arxiv.org/abs/2308.07467}{arXiv:2308.07467}.
+\bibitem{huff} T.~C. Petersen, D.~M. Paganin and I.~D. Svalbe.
+\emph{Extending the known families of scalable Huffman sequences}.
+\href{https://arxiv.org/abs/2106.02269}{arXiv:2106.02269}, 2021.
+\bibitem{vc} P.~Sarkar and S.~Singh.
+\emph{On irreducible polynomials of the form $b(x^d)$}.
+\href{https://arxiv.org/abs/1604.08303}{arXiv:1604.08303}, 2016.
+\bibitem{seed} I.~D. Svalbe, D.~M. Paganin and T.~C. Petersen.
+\emph{Sharp images from diffuse beams: factorisation of the discrete delta function}.
+\href{https://arxiv.org/abs/1910.13823}{arXiv:1910.13823}, 2019.
+Journal version in \refer{10.1109/TCI.2020.3007549}{IEEE Trans.\ Comput.\ Imaging 6 (2020), 1258--1271}.
+\bibitem{et} J.~J. Sylvester. Problems
+\href{https://www.woollymathematics.com/problem?problem_id=2511}{2511}
+and \href{https://www.woollymathematics.com/problem?problem_id=2823}{2823}.
+\emph{Educational Times}, Nov.~1867 and Jan.~1869, respectively. Facsimiles in Woolly Mathematics.
+\end{thebibliography}
+\end{document}
+
