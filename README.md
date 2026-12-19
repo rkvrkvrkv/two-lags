@@ -1,6 +1,7 @@
 # Zero-sum integer sequences with power-of-two energy and at most two nonzero aperiodic autocorrelations
 
 **Working preprint v1 · 19 December 2026**  
+[Diderot OA:eb2854ff](https://projectdiderot.com/papers/eb2854ff-78d0-4259-919d-b04ee316c2f8) · math.CO · [CC BY 4.0 for the paper](https://creativecommons.org/licenses/by/4.0/)  
 [Paper (PDF)](Two-Lags.pdf) · [LaTeX source](Two-Lags.tex) · [Verification notes and prior work](Review.md) · [Lean 4](lean/Energy.lean)
 
 Kirill Romashov initiated this research project. ChatGPT developed the extension, arguments, manuscript, code and tests. The proof is open to independent review. The general theorem has not been peer reviewed or formally verified.
